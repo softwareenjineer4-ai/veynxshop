@@ -80,11 +80,11 @@ export default function CartDrawer({
 
       // If they requested WhatsApp checkout, open wa.me link directly!
       if (paymentMethod === "WhatsApp Checkout") {
-        const itemLineDrafts = cart.map(item => `• ${item.watch.name} (Qty: ${item.quantity}) - $${(item.watch.price * item.quantity).toLocaleString()}`).join('\n');
+        const itemLineDrafts = cart.map(item => `• ${item.watch.name} (Qty: ${item.quantity}) - Rs. ${(item.watch.price * item.quantity).toLocaleString()}`).join('\n');
         const whatsappMessage = `*VEYN-X ATELIER ORDER ID: ${created.id}*\n\n` +
           `Hello, I would like to dispatch the following luxury timepieces:\n` +
           `${itemLineDrafts}\n\n` +
-          `*Total Amount:* $${totalAmount.toLocaleString()}\n` +
+          `*Total Amount:* Rs. ${totalAmount.toLocaleString()}\n` +
           `*Shipping Address:* ${customerAddress}\n` +
           `*Client Phone:* ${customerPhone}\n` +
           `*Client Name:* ${customerName}\n` +
@@ -174,7 +174,7 @@ export default function CartDrawer({
                   
                   <div className="flex-1 min-w-0">
                     <h5 className="font-bold text-xs uppercase mb-0.5 tracking-wide text-white truncate">{item.watch.name}</h5>
-                    <span className="block text-[9px] text-amber-500 font-mono leading-none mb-2">${item.watch.price.toLocaleString()}</span>
+                    <span className="block text-[9px] text-amber-500 font-mono leading-none mb-2">Rs. {item.watch.price.toLocaleString()}</span>
                     
                     {/* Qty and Trash row */}
                     <div className="flex items-center justify-between">
@@ -347,7 +347,7 @@ export default function CartDrawer({
           <div className="space-y-2 text-xs text-neutral-400 mb-5">
             <div className="flex justify-between">
               <span>Boutique Subtotal</span>
-              <span className="text-white font-bold">${totalAmount.toLocaleString()}</span>
+              <span className="text-white font-bold">Rs. {totalAmount.toLocaleString()}</span>
             </div>
             <div className="flex justify-between items-center text-[10px] text-neutral-500">
               <span className="flex items-center gap-1"><Truck size={10} /> Armored Insured Cargo Shipping</span>
@@ -355,7 +355,7 @@ export default function CartDrawer({
             </div>
             <div className="border-t border-neutral-900 pt-2 flex justify-between text-white text-sm font-bold">
               <span className="uppercase text-neutral-300">Total Vault Sum</span>
-              <span className="text-amber-400 font-extrabold text-base">${totalAmount.toLocaleString()}</span>
+              <span className="text-amber-400 font-extrabold text-base">Rs. {totalAmount.toLocaleString()}</span>
             </div>
           </div>
 

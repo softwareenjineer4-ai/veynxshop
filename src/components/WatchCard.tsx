@@ -119,7 +119,7 @@ export default function WatchCard({
             <div className="flex flex-col">
               <span className="text-[9px] font-mono text-neutral-500 uppercase tracking-widest">Boutique Price</span>
               <span className="text-md font-extrabold text-amber-400 font-mono tracking-tight">
-                ${watch.price.toLocaleString()}
+                Rs. {watch.price.toLocaleString()}
               </span>
             </div>
             <div className="text-right">

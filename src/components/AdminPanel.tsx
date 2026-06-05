@@ -314,7 +314,7 @@ export default function AdminPanel({ watches, orders, reviews, onRefreshData, us
             </div>
             <div>
               <span className="block text-[9px] font-mono text-neutral-500 uppercase tracking-widest">Vault Valuation</span>
-              <span className="block text-lg font-black text-white font-mono mt-0.5">${totalValuation.toLocaleString()}</span>
+              <span className="block text-lg font-black text-white font-mono mt-0.5">Rs. {totalValuation.toLocaleString()}</span>
             </div>
           </div>
 
@@ -334,7 +334,7 @@ export default function AdminPanel({ watches, orders, reviews, onRefreshData, us
             </div>
             <div>
               <span className="block text-[9px] font-mono text-neutral-500 uppercase tracking-widest">Accumulated Revenue</span>
-              <span className="block text-lg font-black text-white font-mono mt-0.5">${pendingOrdersRevenue.toLocaleString()}</span>
+              <span className="block text-lg font-black text-white font-mono mt-0.5">Rs. {pendingOrdersRevenue.toLocaleString()}</span>
             </div>
           </div>
 
@@ -395,7 +395,7 @@ export default function AdminPanel({ watches, orders, reviews, onRefreshData, us
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[9px] font-mono text-neutral-400 uppercase mb-1">Atelier Price (USD)</label>
+                    <label className="block text-[9px] font-mono text-neutral-400 uppercase mb-1">Atelier Price (PKR)</label>
                     <input
                       type="number"
                       required
@@ -607,7 +607,7 @@ export default function AdminPanel({ watches, orders, reviews, onRefreshData, us
                   >
                     <option value="">General Atelier Service Review</option>
                     {watches.map(w => (
-                      <option key={w.id} value={w.id}>{w.name} (${w.price.toLocaleString()})</option>
+                      <option key={w.id} value={w.id}>{w.name} (Rs. {w.price.toLocaleString()})</option>
                     ))}
                   </select>
                 </div>
@@ -723,7 +723,7 @@ export default function AdminPanel({ watches, orders, reviews, onRefreshData, us
                     </div>
 
                     <h4 className="font-extrabold text-sm uppercase text-white tracking-wide truncate mb-0.5">{watch.name}</h4>
-                    <span className="block text-xs font-mono font-bold text-amber-400 mb-3">${watch.price.toLocaleString()}</span>
+                    <span className="block text-xs font-mono font-bold text-amber-400 mb-3">Rs. {watch.price.toLocaleString()}</span>
 
                     {/* Stock management buttons and controls */}
                     <div className="flex justify-between items-center bg-black/40 p-2 border border-neutral-900 rounded">
@@ -832,7 +832,7 @@ export default function AdminPanel({ watches, orders, reviews, onRefreshData, us
                               <span className="text-xs uppercase font-semibold text-neutral-300 truncate">{it.name}</span>
                             </div>
                             <span className="text-xs font-mono text-neutral-400">
-                              {it.quantity}x @ ${it.price.toLocaleString()}
+                              {it.quantity}x @ Rs. {it.price.toLocaleString()}
                             </span>
                           </div>
                         ))}
@@ -840,7 +840,7 @@ export default function AdminPanel({ watches, orders, reviews, onRefreshData, us
 
                       <div className="pt-2 border-t border-neutral-900 flex justify-between font-mono text-white text-xs font-bold">
                         <span>Checkout Valuation Sum:</span>
-                        <span className="text-amber-500 font-extrabold text-sm">${order.totalAmount.toLocaleString()}</span>
+                        <span className="text-amber-500 font-extrabold text-sm">Rs. {order.totalAmount.toLocaleString()}</span>
                       </div>
                     </div>
 

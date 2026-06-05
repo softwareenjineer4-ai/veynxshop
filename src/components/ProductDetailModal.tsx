@@ -173,7 +173,7 @@ export default function ProductDetailModal({
                 <div>
                   <span className="block text-[10px] font-mono text-neutral-500 uppercase tracking-widest leading-none mb-1.5">Direct Boutique Price</span>
                   <span className="text-2xl font-black text-amber-400 font-mono tracking-tight">
-                    ${watch.price.toLocaleString()}
+                    Rs. {watch.price.toLocaleString()}
                   </span>
                 </div>
                 <div className="text-right">

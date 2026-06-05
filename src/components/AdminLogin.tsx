@@ -22,7 +22,7 @@ export default function AdminLogin({ onLoginSuccess }: AdminLoginProps) {
   const [isSetupMode, setIsSetupMode] = useState<boolean>(false);
   
   // Inputs
-  const [email, setEmail] = useState<string>('softwareenjineer4@gmail.com');
+  const [email, setEmail] = useState<string>('');
   const [password, setPassword] = useState<string>('');
   const [confirmPassword, setConfirmPassword] = useState<string>('');
   
@@ -140,7 +140,7 @@ export default function AdminLogin({ onLoginSuccess }: AdminLoginProps) {
                 disabled={isLoading}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Username or Password"
+                placeholder="Username or Email"
                 className="w-full bg-neutral-900 border border-neutral-850 rounded py-2.5 pl-9 pr-3 text-xs text-white focus:outline-none focus:border-amber-500/40 transition-colors font-mono"
                 id="admin-email-field"
               />

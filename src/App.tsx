@@ -572,7 +572,7 @@ export default function App() {
                   <div>
                     <div className="flex items-center justify-between mb-2">
                       <h4 className="font-bold uppercase tracking-wider text-[10px] text-amber-500">Max Budget Scale</h4>
-                      <span className="font-mono text-[10.5px] font-bold text-neutral-200">${priceRange.toLocaleString()}</span>
+                      <span className="font-mono text-[10.5px] font-bold text-neutral-200">Rs. {priceRange.toLocaleString()}</span>
                     </div>
                     <input
                       type="range"
@@ -584,9 +584,9 @@ export default function App() {
                       className="w-full accent-amber-500 cursor-pointer h-1.5 bg-neutral-900 rounded"
                     />
                     <div className="flex justify-between text-[8px] font-mono text-neutral-600 uppercase mt-1">
-                      <span>$0</span>
-                      <span>$50,000</span>
-                      <span>$100,000</span>
+                      <span>Rs. 0</span>
+                      <span>Rs. 50,000</span>
+                      <span>Rs. 100,000</span>
                     </div>
                   </div>
 
