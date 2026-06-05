@@ -1,0 +1,158 @@
+{
+  "entities": {
+    "Watch": {
+      "title": "Watch",
+      "description": "Exclusive boutique watch catalog specification",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Visual presentation name of the watch model"
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed elegant watch craft details"
+        },
+        "price": {
+          "type": "number",
+          "description": "The valuation price in USD"
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Hosted asset image URL"
+        },
+        "category": {
+          "type": "string",
+          "description": "Atelier classification"
+        },
+        "isNewArrival": {
+          "type": "boolean",
+          "description": "Identifies if it's a recently loaded watch model"
+        },
+        "isBestSeller": {
+          "type": "boolean",
+          "description": "Identifies if it has extreme luxury client traction"
+        },
+        "stock": {
+          "type": "number",
+          "description": "Remaining physical item reserves in central vault"
+        },
+        "movement": {
+          "type": "string",
+          "description": "The calibre mechanical details"
+        },
+        "caseSize": {
+          "type": "string",
+          "description": "Size measurement of physical watch chassis"
+        },
+        "waterResistance": {
+          "type": "string",
+          "description": "Atmospheric pressure standard rating limits"
+        },
+        "strapMaterial": {
+          "type": "string",
+          "description": "Bracelet alloy or leather material definition"
+        }
+      },
+      "required": ["name", "price", "imageUrl", "category", "stock"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A transaction lease dispatch containing watches requested for collection",
+      "type": "object",
+      "properties": {
+        "customerName": {
+          "type": "string",
+          "description": "The target name of the premium buyer"
+        },
+        "customerEmail": {
+          "type": "string",
+          "description": "The electronic coordinate address"
+        },
+        "customerPhone": {
+          "type": "string",
+          "description": "Active phone line identifier"
+        },
+        "customerAddress": {
+          "type": "string",
+          "description": "Delivery shipping coordinates"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Payment checkout route selected by client"
+        },
+        "paymentNote": {
+          "type": "string",
+          "description": "Custom engraving or time coordination requests"
+        },
+        "status": {
+          "type": "string",
+          "description": "Leads logistical stage of transit"
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "Calculated value in USD"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Temporal timestamp for bookkeeping"
+        },
+        "items": {
+          "type": "array",
+          "description": "The array watch items bought"
+        }
+      },
+      "required": ["customerName", "customerEmail", "customerPhone", "customerAddress", "paymentMethod", "status", "totalAmount"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer verification sentiment write",
+      "type": "object",
+      "properties": {
+        "watchId": {
+          "type": "string",
+          "description": "Target watch identifier reference"
+        },
+        "watchName": {
+          "type": "string",
+          "description": "Name of the reference watch model"
+        },
+        "userName": {
+          "type": "string",
+          "description": "Visible display name of authentic client reviewer"
+        },
+        "rating": {
+          "type": "number",
+          "description": "Out of 5 stars review scale score"
+        },
+        "comment": {
+          "type": "string",
+          "description": "Customer experience narrative textual copy"
+        },
+        "screenshotUrl": {
+          "type": "string",
+          "description": "Base64 encoded or hosted URL of validation proof screenshot"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when review was uploaded"
+        }
+      },
+      "required": ["userName", "rating", "comment", "screenshotUrl", "createdAt"]
+    }
+  },
+  "firestore": {
+    "watches": {
+      "schema": { "$ref": "#/entities/Watch" },
+      "description": "The primary inventory of luxurious watches"
+    },
+    "orders": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Private purchaser orders dispatch and lead logs"
+    },
+    "reviews": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Boutique watch review records"
+    }
+  }
+}

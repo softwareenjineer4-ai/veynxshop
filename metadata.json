@@ -1,0 +1,8 @@
+{
+  "name": "VEYN-XShop",
+  "description": "A premium modern luxury watch e-commerce store featuring high-end watches, an advanced filtering shop system, customer reviews, a live admin dashboard, and WhatsApp integrations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
