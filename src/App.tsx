@@ -7,6 +7,7 @@ import WatchCard from './components/WatchCard';
 import ProductDetailModal from './components/ProductDetailModal';
 import CartDrawer from './components/CartDrawer';
 import AdminPanel from './components/AdminPanel';
+import AdminLogin from './components/AdminLogin';
 import CustomerReviews from './components/CustomerReviews';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
@@ -96,6 +97,18 @@ export default function App() {
       setUser(currentUser);
     });
 
+    // Direct /admin or #admin route check
+    const handleLocationRoute = () => {
+      const pathname = window.location.pathname;
+      const hash = window.location.hash;
+      if (pathname === '/admin' || pathname.endsWith('/admin') || hash === '#/admin' || hash === '#admin') {
+        setActiveTab('admin');
+      }
+    };
+    handleLocationRoute();
+    window.addEventListener('popstate', handleLocationRoute);
+    window.addEventListener('hashchange', handleLocationRoute);
+
     // Populate collections
     loadAllData();
 
@@ -105,7 +118,11 @@ export default function App() {
     if (savedCart) setCart(JSON.parse(savedCart));
     if (savedWishlist) setWishlist(JSON.parse(savedWishlist));
 
-    return () => unsub();
+    return () => {
+      unsub();
+      window.removeEventListener('popstate', handleLocationRoute);
+      window.removeEventListener('hashchange', handleLocationRoute);
+    };
   }, []);
 
   const loadAllData = async () => {
@@ -640,20 +657,24 @@ export default function App() {
             </motion.div>
           )}
 
-          {activeTab === 'admin' && user?.isAdmin && (
+          {activeTab === 'admin' && (
             <motion.div
               key="admin"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
             >
-              <AdminPanel
-                watches={watches}
-                orders={orders}
-                reviews={reviews}
-                onRefreshData={loadAllData}
-                user={user}
-              />
+              {user?.isAdmin ? (
+                <AdminPanel
+                  watches={watches}
+                  orders={orders}
+                  reviews={reviews}
+                  onRefreshData={loadAllData}
+                  user={user}
+                />
+              ) : (
+                <AdminLogin onLoginSuccess={(u) => setUser(u)} />
+              )}
             </motion.div>
           )}
         </AnimatePresence>

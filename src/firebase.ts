@@ -1,5 +1,12 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth, signInWithPopup, GoogleAuthProvider, signOut as fbSignOut } from 'firebase/auth';
+import { 
+  getAuth, 
+  signInWithPopup, 
+  GoogleAuthProvider, 
+  signOut as fbSignOut,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword
+} from 'firebase/auth';
 import { 
   getFirestore, 
   collection, 
@@ -501,19 +508,25 @@ export const dbService = {
   }
 };
 
-// Social Sign-In (Safe Popup fallback)
+// Social and Email/Password Authentications
 export const apiAuth = {
   get currentUser() {
     if (isMockConfig) {
       const savedUser = localStorage.getItem('veyn_mock_user');
       return savedUser ? JSON.parse(savedUser) : null;
     }
-    return auth?.currentUser || null;
+    const current = auth?.currentUser;
+    if (current) {
+      return {
+        ...current,
+        isAdmin: current.email === "uk707357@gmail.com" || current.email === "softwareenjineer4@gmail.com"
+      };
+    }
+    return null;
   },
 
   onStateChange(callback: (user: any) => void) {
     if (isMockConfig) {
-      // Return a simulated state-change registration
       const trigger = () => {
         const savedUser = localStorage.getItem('veyn_mock_user');
         callback(savedUser ? JSON.parse(savedUser) : null);
@@ -522,32 +535,134 @@ export const apiAuth = {
       window.addEventListener('veyn_auth_change', trigger);
       return () => window.removeEventListener('veyn_auth_change', trigger);
     } else if (auth) {
-      return auth.onAuthStateChanged(callback);
+      return auth.onAuthStateChanged((user: any) => {
+        if (user) {
+          callback({
+            ...user,
+            isAdmin: user.email === "uk707357@gmail.com" || user.email === "softwareenjineer4@gmail.com"
+          });
+        } else {
+          callback(null);
+        }
+      });
     }
     return () => {};
   },
 
+  async loginWithEmailAndPassword(email: string, password: string): Promise<any> {
+    if (isMockConfig) {
+      const mockAdmins = JSON.parse(localStorage.getItem('veyn_mock_admins') || '[]');
+      const found = mockAdmins.find((admin: any) => admin.email === email && admin.password === password);
+      
+      // Allow softwareenjineer4@gmail.com with Admin123! as default mock credential if not yet created
+      if (found || (email === "softwareenjineer4@gmail.com" && password === "Admin123!")) {
+        const adminUser = {
+          uid: found?.uid || "mock_admin_uid",
+          displayName: "Authorized Admin",
+          email: email,
+          photoURL: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80",
+          isAdmin: true
+        };
+        localStorage.setItem('veyn_mock_user', JSON.stringify(adminUser));
+        window.dispatchEvent(new Event('veyn_auth_change'));
+        return adminUser;
+      }
+      throw new Error("Invalid administrative email or password.");
+    } else if (auth) {
+      try {
+        const result = await signInWithEmailAndPassword(auth, email, password);
+        const user = result.user;
+        const isAdminUser = user.email === "uk707357@gmail.com" || user.email === "softwareenjineer4@gmail.com";
+        const userWithAdminProps = {
+          uid: user.uid,
+          displayName: user.displayName || "Authorized Admin",
+          email: user.email,
+          photoURL: user.photoURL,
+          isAdmin: isAdminUser
+        };
+        if (!isAdminUser) {
+          // If they aren't the registered admin, sign them out immediately
+          await fbSignOut(auth);
+          throw new Error("Access Denied: This account is not authorized as an Administrator.");
+        }
+        return userWithAdminProps;
+      } catch (error: any) {
+        console.error("Email authentication failed:", error);
+        throw error;
+      }
+    } else {
+      throw new Error("Firebase Service is currently unavailable.");
+    }
+  },
+
+  async registerAdmin(email: string, password: string): Promise<any> {
+    const isAuthorizedEmail = email === "uk707357@gmail.com" || email === "softwareenjineer4@gmail.com";
+    if (!isAuthorizedEmail) {
+      throw new Error("Access Denied: Only designated admin email addresses can set up admin accounts.");
+    }
+
+    if (isMockConfig) {
+      const mockAdmins = JSON.parse(localStorage.getItem('veyn_mock_admins') || '[]');
+      if (mockAdmins.some((admin: any) => admin.email === email)) {
+        throw new Error("This admin account email is already registered.");
+      }
+      const newAdmin = { uid: "mock_ad_" + Math.random().toString(36).substr(2, 9), email, password };
+      mockAdmins.push(newAdmin);
+      localStorage.setItem('veyn_mock_admins', JSON.stringify(mockAdmins));
+      
+      const adminUser = {
+        uid: newAdmin.uid,
+        displayName: "Store Administrator",
+        email: email,
+        photoURL: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80",
+        isAdmin: true
+      };
+      localStorage.setItem('veyn_mock_user', JSON.stringify(adminUser));
+      window.dispatchEvent(new Event('veyn_auth_change'));
+      return adminUser;
+    } else if (auth) {
+      try {
+        const result = await createUserWithEmailAndPassword(auth, email, password);
+        const user = result.user;
+        const userWithAdminProps = {
+          uid: user.uid,
+          displayName: user.displayName || "Store Administrator",
+          email: user.email,
+          photoURL: user.photoURL,
+          isAdmin: true
+        };
+        return userWithAdminProps;
+      } catch (error: any) {
+        console.error("Admin registration failed:", error);
+        throw error;
+      }
+    } else {
+      throw new Error("Firebase Service is currently unavailable.");
+    }
+  },
+
   async loginWithGoogle(): Promise<any> {
     if (isMockConfig) {
-      // Simulate gorgeous standard google admin/customer logins
       const mockAdmin = {
         uid: "mock_admin_uid",
         displayName: "Admin VEYN-X",
-        email: "uk707357@gmail.com", // matches request contact/admin email
+        email: "uk707357@gmail.com",
         photoURL: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80",
         isAdmin: true
       };
       localStorage.setItem('veyn_mock_user', JSON.stringify(mockAdmin));
       window.dispatchEvent(new Event('veyn_auth_change'));
       return mockAdmin;
-    } else {
+    } else if (auth) {
       const provider = new GoogleAuthProvider();
       try {
         const result = await signInWithPopup(auth, provider);
         const user = result.user;
-        // Check if user is the designated admin based on email
         const userWithAdminProps = {
-          ...user,
+          uid: user.uid,
+          displayName: user.displayName,
+          email: user.email,
+          photoURL: user.photoURL,
           isAdmin: user.email === "uk707357@gmail.com" || user.email === "softwareenjineer4@gmail.com"
         };
         return userWithAdminProps;
@@ -558,7 +673,6 @@ export const apiAuth = {
     }
   },
 
-  // Mock-login as Customer for immediate test
   loginAsCustomer(email = "buyer@giggle.com"): any {
     const customer = {
       uid: "mock_cust_uid",
@@ -572,7 +686,6 @@ export const apiAuth = {
     return customer;
   },
 
-  // Force Admin Mock login for simple click-to-admin testing
   loginAsAdmin(): any {
     const mockAdmin = {
       uid: "mock_admin_uid",

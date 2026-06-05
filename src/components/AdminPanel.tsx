@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Watch, Order, Review } from '../types';
-import { dbService } from '../firebase';
+import { dbService, apiAuth } from '../firebase';
 import { motion } from 'motion/react';
 import { 
   Trophy, 
@@ -18,7 +18,8 @@ import {
   PackageCheck,
   Star,
   Image,
-  MessageSquareCode
+  MessageSquareCode,
+  LogOut
 } from 'lucide-react';
 
 interface AdminPanelProps {
@@ -272,6 +273,18 @@ export default function AdminPanel({ watches, orders, reviews, onRefreshData, us
           </div>
 
           <div className="flex items-center gap-3">
+            <button
+              onClick={async () => {
+                await apiAuth.logout();
+                window.location.reload();
+              }}
+              className="border border-red-500/30 hover:bg-red-950/20 text-red-400 text-xs font-black tracking-widest py-3 px-5 rounded uppercase transition-colors cursor-pointer flex items-center gap-2"
+              id="admin-logout-dash-btn"
+            >
+              <LogOut size={13} />
+              <span>Exit Vault</span>
+            </button>
+
             {activeSubTab === 'reviews' ? (
               <button
                 onClick={() => { clearReviewForm(); setIsReviewFormOpen(!isReviewFormOpen); }}

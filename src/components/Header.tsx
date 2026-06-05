@@ -58,10 +58,8 @@ export default function Header({
   };
 
   const handleLoginAsAdmin = () => {
-    const admin = apiAuth.loginAsAdmin();
-    setUser(admin);
     setShowUserDropdown(false);
-    // Switch directly to Admin tab so they see the dashboard instantly
+    // Switch directly to Admin tab where they must log in securely with email and password
     setActiveTab('admin');
   };
 
@@ -215,12 +213,12 @@ export default function Header({
                 className="flex items-center gap-1.5 p-1.5 border border-neutral-800 rounded hover:border-amber-500/40 transition-colors cursor-pointer"
               >
                 {user?.photoURL ? (
-                  <img src={user.photoURL} alt={user.displayName} className="w-5 h-5 rounded-full object-cover" />
+                  <img src={user.photoURL} alt={user.displayName || "User"} className="w-5 h-5 rounded-full object-cover" />
                 ) : (
                   <User size={15} className="text-neutral-400" />
                 )}
                 <span className="text-[10px] hidden lg:inline font-semibold text-neutral-300 tracking-wider">
-                  {user ? user.displayName.split(' ')[0] : "Boutique Member"}
+                  {user ? (user.displayName || user.email || 'Boutique Member').split(' ')[0] : "Boutique Member"}
                 </span>
               </button>
 
@@ -231,7 +229,7 @@ export default function Header({
                       <div className="flex items-center gap-2 mb-3 pb-3 border-b border-neutral-900">
                         {user.photoURL && <img src={user.photoURL} alt="" className="w-8 h-8 rounded-full" />}
                         <div>
-                          <p className="font-semibold text-white">{user.displayName}</p>
+                          <p className="font-semibold text-white">{user.displayName || user.email?.split('@')[0] || "Boutique Member"}</p>
                           <p className="text-[10px] text-neutral-500 font-mono leading-none mt-0.5">{user.email}</p>
                           {user.isAdmin && (
                             <span className="inline-block bg-amber-950 text-amber-400 text-[9px] font-bold uppercase tracking-widest px-1.5 py-0.5 mt-1 border border-amber-500/20 rounded">
@@ -294,7 +292,7 @@ export default function Header({
                           className="w-full bg-amber-950/20 hover:bg-amber-950/40 text-amber-400 text-[10px] font-bold py-1.5 px-3 border border-amber-500/20 rounded transition-colors cursor-pointer flex items-center justify-center gap-1"
                         >
                           <ShieldAlert size={11} />
-                          Authorized Admin Account Login
+                          Secure Admin Login Portal
                         </button>
                       </div>
 
